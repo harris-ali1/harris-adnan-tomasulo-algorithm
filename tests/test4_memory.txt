@@ -1,0 +1,21 @@
+                # of rs     Cycles in EX    Cycles in Mem   # of FUs
+Integer adder   4           1                               1
+FP adder        3           3                               1
+FP multiplier   2           10                              1
+Load/store unit 5           1               4               1
+
+ROB entries = 64
+Issue width = 2
+R1=8, R2=16, F1=1.5, F2=2.5
+Mem[8]=10.0, Mem[16]=20.0, Mem[24]=30.0
+
+Ld F3 0(R1)
+Add.d F4 F3 F1
+Sd F4 8(R1)
+Ld F5 0(R2)
+Ld F6 8(R2)
+Sd F2 0(R1)
+Ld F7 0(R1)
+Add.d F8 F5 F7
+Sd F8 16(R1)
+Ld F9 16(R1)
